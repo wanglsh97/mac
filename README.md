@@ -18,23 +18,45 @@ All commands support `--json`. Quit/open accept `--bundle-id`; quit also accepts
 
 ## Install
 
-Requires [Rust](https://rustup.rs/) (`cargo`).
+### Option 1: GitHub Releases (recommended)
 
-From the repo root:
+No Rust toolchain required. Install the latest release:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wanglsh97/mac/main/install.sh | bash
+```
+
+Install a specific tag:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wanglsh97/mac/main/install.sh | bash -s -- v0.1.0
+```
+
+The binary is installed to `~/.local/bin` by default. If the command is not found, add this to `~/.zshrc` and run `source ~/.zshrc`:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+You can also download the `.tar.gz` for your CPU (`aarch64-apple-darwin` or `x86_64-apple-darwin`) from the [Releases](https://github.com/wanglsh97/mac/releases) page and place `mac` somewhere on your `PATH`.
+
+### Option 2: Cargo (from source)
+
+Requires [Rust](https://rustup.rs/):
+
+```bash
+cargo install --git https://github.com/wanglsh97/mac
+```
+
+From a local clone:
 
 ```bash
 cargo install --path .
 ```
 
-This installs `mac` into `~/.cargo/bin`. If the command is not found, add this to your shell config (e.g. `~/.zshrc`):
+This installs into `~/.cargo/bin` (ensure that directory is on your `PATH`).
 
-```bash
-export PATH="$HOME/.cargo/bin:$PATH"
-```
-
-Then reopen the terminal, or run `source ~/.zshrc`.
-
-Verify:
+### Verify
 
 ```bash
 mac --help
@@ -45,6 +67,19 @@ For one-off runs during development (without installing):
 ```bash
 cargo run -- list
 ```
+
+## Releasing (maintainers)
+
+Pushing a `v*` git tag triggers GitHub Actions to build Apple Silicon and Intel binaries and attach them to a GitHub Release:
+
+```bash
+# 1. Bump version in Cargo.toml and merge to main
+# 2. Tag and push
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Artifacts look like `mac-v0.1.0-aarch64-apple-darwin.tar.gz` (plus `.sha256`) and the repo’s `install.sh`.
 
 ## Usage
 

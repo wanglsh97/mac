@@ -49,6 +49,8 @@ cargo clippy
 cargo fmt
 ```
 
+用户安装优先走 GitHub Releases（`install.sh` / Release 资产）。推送 `v*` tag 触发 `.github/workflows/release.yml` 构建并上传。
+
 当前仓库若尚无测试，改动后至少用 `cargo build` + 手工冒烟相关子命令。新增测试时用 `cargo test`。
 
 ## 已锁定的产品行为（改前先对齐）

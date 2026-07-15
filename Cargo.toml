@@ -2,6 +2,14 @@
 name = "mac"
 version = "0.1.0"
 edition = "2024"
+description = "macOS 应用管理 CLI"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/wanglsh97/mac"
+homepage = "https://github.com/wanglsh97/mac"
+keywords = ["macos", "cli", "applications"]
+categories = ["command-line-utilities"]
+rust-version = "1.85"
 
 [dependencies]
 anyhow = "1.0.103"

@@ -18,23 +18,45 @@
 
 ## 安装
 
-需已安装 [Rust](https://rustup.rs/)（提供 `cargo`）。
+### 方式一：GitHub Releases（推荐）
 
-在仓库根目录执行：
+不需要本机安装 Rust。一条命令安装最新正式版：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wanglsh97/mac/main/install.sh | bash
+```
+
+指定版本（标签名）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wanglsh97/mac/main/install.sh | bash -s -- v0.1.0
+```
+
+默认安装到 `~/.local/bin`。若提示找不到命令，把下面一行加入 `~/.zshrc` 后执行 `source ~/.zshrc`：
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+也可以在 [Releases](https://github.com/wanglsh97/mac/releases) 页面手动下载对应架构的 `.tar.gz`（`aarch64-apple-darwin` 或 `x86_64-apple-darwin`），解压后把 `mac` 放到 PATH 中任意目录。
+
+### 方式二：Cargo（从源码）
+
+需已安装 [Rust](https://rustup.rs/)：
+
+```bash
+cargo install --git https://github.com/wanglsh97/mac
+```
+
+已克隆仓库时：
 
 ```bash
 cargo install --path .
 ```
 
-会把 `mac` 安装到 `~/.cargo/bin`。若终端里找不到命令，把下面这一行加进 shell 配置（如 `~/.zshrc`）：
+安装到 `~/.cargo/bin`（请确保该目录在 PATH 中）。
 
-```bash
-export PATH="$HOME/.cargo/bin:$PATH"
-```
-
-然后重新打开终端，或执行 `source ~/.zshrc`。
-
-验证：
+### 验证
 
 ```bash
 mac --help
@@ -45,6 +67,19 @@ mac --help
 ```bash
 cargo run -- list
 ```
+
+## 发布（维护者）
+
+推送符合 `v*` 的 git tag 会触发 GitHub Actions，自动构建 Apple Silicon / Intel 二进制并上传到 GitHub Release：
+
+```bash
+# 1. 更新 Cargo.toml 中的 version，提交到 main
+# 2. 打标签并推送
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+产物示例：`mac-v0.1.0-aarch64-apple-darwin.tar.gz`、对应 `.sha256`，以及仓库中的 `install.sh`。
 
 ## 使用示例
 
